@@ -1,11 +1,12 @@
 export interface Book {
-    id: string
+    id: number
     title: string
     author: string
-    year: number
+    publicationYear: number
     language: string
     genre: string
     isAvailable: boolean
+    pages: number
     description?: string
     isbn?: string
 }
@@ -13,9 +14,11 @@ export interface Book {
 export interface CreateBookData {
     title: string
     author: string
-    year: number
+    publicationYear: number
     language: string
     genre: string
+    pages: number
+    isAvailable: boolean
     description?: string
     isbn?: string
 }
