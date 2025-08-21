@@ -1,14 +1,12 @@
 import { useMemo } from "react";
 import { Button, Group, Stack, TextInput, NumberInput, Select, Switch } from "@mantine/core";
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error
+
+
 import { useForm } from "@mantine/form";
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error
+
 import type { Book } from "../lib/types";
 
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error
+
 type Props = {
     initial?: Partial<Book>;
     onSubmit: (payload: Omit<Book, "id">) => void | Promise<void>;
@@ -25,8 +23,6 @@ type FormValues = {
     isAvailable: boolean;
 };
 
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error
 export default function BookForm({ initial, onSubmit, submitting = false }: Props) {
     const LANGS = useMemo(
         () => ["Español", "Inglés", "Francés", "Italiano", "Alemán", "Portugués"],

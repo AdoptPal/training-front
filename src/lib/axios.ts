@@ -1,5 +1,5 @@
 import axios from "axios";
-import type { Book } from "./types";
+import {type Book, normalizeBook} from "./types";
 
 export const api = axios.create({
     baseURL: "http://localhost:8080/api",
@@ -10,12 +10,14 @@ export const api = axios.create({
 export const BooksApi = {
     async getBooks(): Promise<Book[]> {
         const { data } = await api.get<Book[]>("/books");
-        return data;
+        // normaliza cada libro
+        return data.map(normalizeBook);
     },
 
+
     async getBook(id: number): Promise<Book> {
-        const { data } = await api.get<Book>(`/books/${id}`);
-        return data;
+        const { data } = await api.get(`/books/${id}`);
+        return normalizeBook(data);
     },
 
     async createBook(payload: Omit<Book, "id">): Promise<void> {
@@ -23,8 +25,8 @@ export const BooksApi = {
     },
 
     async toggleAvailability(id: number): Promise<Book> {
-        const { data } = await api.put<Book>(`/books/${id}/available`);
-        return data;
+        const { data } = await api.put(`/books/${id}/available`);
+        return normalizeBook(data);
     },
 
     async deleteBook(id: number): Promise<void> {
