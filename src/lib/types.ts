@@ -2,22 +2,21 @@ export interface Book {
     id: string
     title: string
     author: string
-    year: number
+    publicationYear: number
     language: string
     genre: string
+    pages: number
     isAvailable: boolean
-    description?: string
-    isbn?: string
 }
 
 export interface CreateBookData {
     title: string
     author: string
-    year: number
+    publicationYear: number
     language: string
     genre: string
-    description?: string
-    isbn?: string
+    pages: number
+    isAvailable?: boolean
 }
 
 export interface UpdateBookData extends Partial<CreateBookData> {
